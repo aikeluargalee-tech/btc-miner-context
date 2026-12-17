@@ -154,6 +154,18 @@ class Computation(unittest.TestCase):
             self.assertNotIn('__SNAPSHOT_JSON__',text)
             self.assertEqual(json.loads((Path(td)/'miner_context.json').read_text()),state)
 
+    def test_public_filing_index(self):
+        html = ('<a href="https://www.sec.gov/Archives/edgar/data/1507605/000095014226003169/report.htm">'
+                '<span>8-K</span><time dateTime="2026-11-30">Nov 30, 2026</time></a>')
+        row = miner.listed_filing('MARA', NOW, html)
+        self.assertEqual((row['form'],row['published'],row['via']),('8-K','2026-11-30','Aries'))
+        self.assertTrue(row['source'].endswith('/0000950142-26-003169-index.htm'))
+        for bad in [html.replace('www.sec.gov','untrusted.invalid'), html.replace('1507605','1167419'),
+                    html.replace('2026-','2028-'),html.replace('8-K','S-3')]:
+            with self.assertRaises(ValueError):
+                miner.listed_filing('MARA',NOW,bad)
+
+    @patch('miner.CONTACT','synthetic test agent')
     @patch('miner.fetch')
     def test_all_sources(self,fetch):
         def fake(url,payload=None,agent=None):

@@ -16,7 +16,8 @@ import metrics as m
 ROOT = Path(__file__).resolve().parent
 AGENT = 'BTC-Miner-Context/1.0 (+https://github.com/aikeluargalee-tech/btc-miner-context)'
 CIKS = {'MARA': '0001507605', 'CLSK': '0000827876', 'RIOT': '0001167419', 'IREN': '0001878848'}
-CONTACT = os.getenv('SEC_USER_AGENT', '').strip() or AGENT
+CONTACT = os.getenv('SEC_USER_AGENT', '').strip()
+FORMS = ('8-K','10-K','10-Q','6-K','20-F','8-K/A','10-K/A','10-Q/A')
 CHART = 'https://kotecharts.com/c/miner-flows'
 SOURCES = {
     'network': 'https://community.coinmetrics.io/',
@@ -28,8 +29,8 @@ SOURCES = {
 REQUIRED = ('network', 'difficulty', 'wallets', 'spot')
 
 
-def fetch(url, payload=None, agent=AGENT):
-    headers = {'User-Agent': agent, 'Accept': 'application/json'}
+def fetch(url, payload=None, agent=AGENT, *, page=False):
+    headers = {'User-Agent': agent, 'Accept': 'text/html' if page else 'application/json'}
     body = None
     if payload is not None:
         body = json.dumps(payload).encode()
@@ -39,6 +40,8 @@ def fetch(url, payload=None, agent=AGENT):
             with urlopen(Request(url, data=body, headers=headers), timeout=25) as resp:
                 raw = resp.read(6_000_001)
             m.require(len(raw)<=6_000_000, 'source larger than expected')
+            if page:
+                return raw.decode('utf-8')
             if raw.startswith((b'event:', b'data:')):
                 raw = next(line[5:] for line in raw.splitlines() if line.startswith(b'data:'))
             return json.loads(raw)
@@ -82,21 +85,54 @@ def spot(now):
                 raise
 
 
-def filings(ticker, now):
+def edgar(ticker, now):
     cik = CIKS[ticker]
     d = fetch(f'https://data.sec.gov/submissions/CIK{cik}.json',agent=CONTACT)
     m.require(int(d['cik']) == int(cik), 'wrong issuer')
     recent = d['filings']['recent']
     records = []
     for form, stamp, acc in zip(*(recent[k] for k in ['form','filingDate','accessionNumber']), strict=True):
-        if form not in ('8-K','10-K','10-Q','6-K','20-F','8-K/A','10-K/A','10-Q/A'):
+        if form not in FORMS:
             continue
         m.require(re.fullmatch(r'\d{10}-\d\d-\d{6}', acc) and date.fromisoformat(stamp) <= now.date(),
                   'invalid filing reference')
         src = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-','')}/{acc}-index.htm"
-        records.append(dict(ticker=ticker, published=stamp, form=form, source=src))
+        records.append(dict(ticker=ticker, published=stamp, form=form, source=src, via='SEC EDGAR'))
     m.require(records,'no eligible SEC filing returned')
     return max(records,key=lambda r:r['published'])
+
+
+def listed_filing(ticker, now, page):
+    """Extract only validated SEC accession IDs, filing forms and publication dates."""
+    cik = int(CIKS[ticker])
+    entries = re.findall(
+        rf'<a\s+href="https://www\.sec\.gov/Archives/edgar/data/{cik}/(\d{{18}})/[A-Za-z0-9_.-]+"[^>]*>(.*?)</a>',
+        page, flags=re.S)
+    rows = []
+    for accession, body in entries:
+        form = re.search(r'<span\b[^>]*>\s*([0-9A-Z/-]+)\s*</span>', body)
+        stamp = re.search(r'<time\b[^>]*datetime="(\d{4}-\d{2}-\d{2})"', body, flags=re.I)
+        if not form or not stamp or form[1] not in FORMS:
+            continue
+        when = date.fromisoformat(stamp[1])
+        if when > now.date() or accession[10:12] != stamp[1][2:4]:
+            continue
+        ref = accession[:10]+'-'+accession[10:12]+'-'+accession[12:]
+        # Construct links ourselves so an upstream URL can never select another domain.
+        src = f'https://www.sec.gov/Archives/edgar/data/{cik}/{accession}/{ref}-index.htm'
+        rows.append(dict(ticker=ticker, published=stamp[1], form=form[1], source=src, via='Aries'))
+    m.require(rows,'no eligible issuer filing in index')
+    return max(rows,key=lambda r:r['published'])
+
+
+def filings(ticker, now):
+    if CONTACT:
+        try:
+            return edgar(ticker, now)
+        except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+            print(f'{ticker} · EDGAR {error_name(exc)}. Checking the public index.',file=sys.stderr)
+    page = fetch(f'https://landingpage.aries.com/us/en/stocks/{ticker}/filings', page=True)
+    return listed_filing(ticker, now, page)
 
 
 def disclosures(now, path=ROOT/'sales.json'):
@@ -222,7 +258,9 @@ def health(report):
     return {**{k:report[k] for k in ('schema','generated_at','expires_at','as_of','errors')},
             'status':report['assessment']['status'],
             'available':{k:k in report for k in (*REQUIRED,'clock','study')},
-            'filings_checked':len(report['filings']), 'confirmed_current_sales_btc':None}
+            'filings_checked':len(report['filings']),
+            'filing_indexes':sorted({r['via'] for r in report['filings']}),
+            'confirmed_current_sales_btc':None}
 
 
 def render(report, output=ROOT/'public'):

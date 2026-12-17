@@ -119,8 +119,8 @@ td:nth-child(n+3):before{display:block;content:attr(data-label);font-size:12px;c
 <table><thead><tr><th>Company</th><th>Period</th><th>Mined</th><th>Sold</th><th>Spot</th><th>Calls</th><th>Basis</th><th>Unsplit</th><th>Published</th></tr></thead><tbody id="reports"></tbody></table>
 <div class="note">Calls are deliveries on exercised options. Basis trades can include offsetting exposure. Unsplit sales lack a complete breakdown. The sold column includes all methods reported by each company.</div>
 </div>
-<article class="card tight"><div class="line wrap"><h3>SEC filing watch</h3><small>Latest eligible filing per issuer</small></div>
-<div id="filings"></div><div class="note">The filing links refresh automatically. Sales figures above are added only after review. A filing may be unrelated to mining.</div></article>
+<article class="card tight"><div class="line wrap"><h3>SEC filing watch</h3><small>Latest eligible filing found per issuer</small></div>
+<div id="filings"></div><div class="note">Filing links refresh automatically using the listed index. All links lead to SEC records. Sales figures above are added only after review. A filing may be unrelated to mining.</div></article>
 </section>
 <footer class="foot" id="sources">
 <h3>Sources and refresh</h3><div id="credits"></div>
@@ -156,7 +156,7 @@ function freshness(){
  const msg=errors.map(([key,err])=>key+' · '+err);
  if(old)msg.unshift('Check for a newer build. Valid until '+local(d.expires_at,true)+'.');
  put('alerts',msg.join('  /  '));
- if(old)$('manual').hidden=true;
+ if(old&&$('manual').value.includes('Puell'))$('manual').hidden=true;
 }
 freshness();setInterval(freshness,30000);document.addEventListener('visibilitychange',freshness);
 put('stamp','Built '+local(d.generated_at,true));put('day','Daily data through '+local(d.as_of)+' UTC');
@@ -240,8 +240,8 @@ html('study','<h3>What happened over the next four hours?</h3>'+(s&&s.events?`
 <small>${s.matched} of ${s.events} events had a same-hour comparison. ${s.events<10?'Very small sample. ':''}Other market forces can explain these returns. This comparison cannot establish that miners sold or moved the price.</small>`:s?'<p class="note">No qualifying events in the window.</p>':missing));
 const period=r=>short(r.start)+' – '+local(r.end);
 html('reports',d.sales.map(r=>`<tr><td><b>${external(r.source,r.ticker)}</b><details><summary>Details</summary>${escapeText(r.note)}</details></td><td>${period(r)}</td>${['produced','sold','spot','calls','basis','unsplit'].map((k,i)=>`<td data-label="${['Mined','Sold','Spot','Calls','Basis','Unsplit'][i]}" class="${k==='spot'?'gold':''}">${fmt(r[k],Number.isInteger(r[k])?0:2)}</td>`).join('')}<td data-label="Published">${local(r.published)}</td></tr>`).join(''));
-html('filings',d.filings.length?d.filings.map(r=>`<a href="${escapeText(r.source)}" target="_blank" rel="noreferrer">${escapeText(r.ticker)} · ${escapeText(r.form)} ↗<small>${local(r.published)}</small></a>`).join(''):missing);
-html('credits',[['network','Coin Metrics Community'],['difficulty','mempool.space'],['wallets','Data: Kote Charts — kotecharts.com'],['spot','Binance spot'],['sec','SEC EDGAR']].map(([key,name])=>external(d.sources[key],name)).join(' '));
+html('filings',d.filings.length?d.filings.map(r=>`<a href="${escapeText(r.source)}" target="_blank" rel="noreferrer">${escapeText(r.ticker)} · ${escapeText(r.form)} ↗<small>${local(r.published)} · ${escapeText(r.via)}</small></a>`).join(''):missing);
+html('credits',[['network','Coin Metrics Community'],['difficulty','mempool.space'],['wallets','Data: Kote Charts — kotecharts.com'],['spot','Binance spot'],['sec','SEC EDGAR']].map(([key,name])=>external(d.sources[key],name)).join(' ')+(d.filings.some(x=>x.via==='Aries')?external('https://landingpage.aries.com/us/en/stocks/CLSK/filings','Aries filing index'):''));
 function summary(){
  const header=['BTC Miner Context · '+local(d.generated_at,true),'Valid until '+local(d.expires_at,true)];
  if(stale()||d.assessment.status!=='AVAILABLE')return header.concat('Assessment unavailable. Check freshness and missing sources.').join('\n');
