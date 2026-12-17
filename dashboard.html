@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1017">
+<meta name="description" content="Bitcoin mining economics, miner wallet transfers in Malaysia time, reported company sales and Binance spot price context.">
+<title>BTC Miner Context</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1017;--card:#111923;--line:#263340;--text:#edf3fa;--muted:#a2b2c5;--gold:#ffbe69;--green:#5adebf;--red:#ff9499;--blue:#83bdff;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(1140px,94%);margin:auto}header{background:#0d141d;border-bottom:1px solid var(--line)}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+nav,.line,.brand,.links,.chips{display:flex;align-items:center;gap:14px}nav,.line{justify-content:space-between}
+nav{min-height:72px}.links{gap:26px}.links a{font-weight:550;font-size:14px;color:#c1cedd}.brand{font-size:19px;font-weight:730;gap:10px;letter-spacing:-.6px;color:var(--text)}.brand svg{width:35px;height:35px}
+button{border:1px solid var(--line);background:#192532;color:var(--text);border-radius:8px;padding:10px 14px;cursor:pointer;font:600 13px system-ui}
+button:hover,button[aria-pressed=true]{color:var(--gold);background:#30291e;border-color:#8e6b3b}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#copy{display:flex;align-items:center;gap:8px}.meta{flex-wrap:wrap;margin:24px 0 15px}
+.kicker,.meta,.tag{font:600 12px/1.4 var(--mono);letter-spacing:.075em;text-transform:uppercase;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:7px;color:var(--green)}.tag:before{content:"";width:7px;height:7px;background:currentColor;border-radius:100%}
+.gain{color:var(--green)}.loss{color:var(--red)}.gold{color:var(--gold)}.blue{color:var(--blue)}
+section{scroll-margin-top:14px;margin-top:32px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.75vw,35px);line-height:1.16;letter-spacing:-.045em;font-weight:660;margin:12px 0}h2{font-size:21px;letter-spacing:-.5px;font-weight:660}
+h3{font-size:16px;letter-spacing:-.25px;font-weight:640}p{color:#c5d2e1}small,.small{display:block;font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid>*{min-width:0}.top{grid-template-columns:1.65fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:21px;min-width:0}
+.hero{display:flex;flex-direction:column;justify-content:center;padding:26px;background:linear-gradient(110deg,#1e2228,#111923 74%);border-color:#38404b}
+.caution{display:flex;align-items:baseline;gap:9px;margin-top:17px;color:#ffcf91;font-size:14px}
+.value{font-size:28px;font-weight:640;letter-spacing:-.9px;line-height:1.25;margin:9px 0 5px}
+.value em{font:500 13px system-ui;color:var(--muted);letter-spacing:0}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding:9px 0;font-size:14px}
+.row:last-child{padding-bottom:0}.row span:first-child{color:var(--muted)}.row b{font-weight:580;text-align:right}
+.tight{margin:12px 0 0}.heading{margin-bottom:12px;flex-wrap:wrap;gap:6px}
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.tiles .card{padding:18px}.tiles .small{min-height:40px}
+.trend{grid-template-columns:1.66fr 1fr}.chips{gap:5px}.chips button{font-size:12px;padding:6px 9px}
+.wrap{flex-wrap:wrap}.plot{margin-top:12px}.plot svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.readout{font:13px var(--mono);color:var(--gold);min-height:22px;margin-top:10px}.muted{color:var(--muted)}
+.note,details{margin-top:14px;color:var(--muted);font-size:13px}summary{cursor:pointer;color:#c7d5e6;font-weight:550}details p{margin-top:9px}
+#clockChart{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;height:152px;margin-top:12px;
+background:repeating-linear-gradient(to top,var(--line) 0 1px, transparent 1px 25%);border-bottom:1px solid #47596b}
+#clockChart button{display:flex;height:100%;align-items:flex-end;padding:0;background:none;border:0;border-radius:0;position:relative}
+#clockChart button i{display:block;width:100%;background:#487cb2;min-height:2px;border-radius:3px 3px 0 0}
+#clockChart button.best i{background:var(--gold)}
+#clockChart button:is(:hover,:focus-visible,[aria-pressed=true]) i{background:var(--green)}
+#clockChart button span{position:absolute;bottom:-21px;left:50%;transform:translateX(-50%);color:var(--muted);font:11px var(--mono)}
+#clockChart button:nth-child(even) span{display:none}
+.weekbar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:39px 0 15px}.weekbar b{display:block;font:600 15px var(--mono);margin-top:3px}
+.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}.pair>div{border-radius:10px;padding:17px;background:#0d141c}
+.pair .value{font-size:25px}.meter{height:6px;background:#354557;border-radius:6px;margin:14px 0}.meter i{height:100%;border-radius:6px;display:block;background:var(--red)}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{text-align:right;padding:12px 9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px;font-weight:550}
+td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}tbody tr:last-child td{border-bottom:none}td details{margin:3px 0 0;white-space:normal;max-width:230px;font-size:12px}
+#filings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:13px}#filings a{padding:13px;border:1px solid var(--line);border-radius:10px}
+.foot{padding:24px 0 35px;margin-top:32px;border-top:1px solid var(--line);font-size:13px;line-height:1.9;color:var(--muted)}.foot a{margin-right:12px}
+#manual{width:100%;height:170px;padding:15px;border:1px solid var(--line);background:var(--card);border-radius:10px}#manual:focus{outline-color:var(--gold)}
+#alerts:not(:empty){border:1px solid #795736;background:#2b2119;padding:13px 16px;font-size:14px;margin-bottom:15px;border-radius:10px;color:#ffd09c}
+@media(max-width:900px){.links{gap:16px}.tiles{grid-template-columns:1fr 1fr}.trend,.top{grid-template-columns:1.35fr 1fr}.card{padding:17px}.pair>div{padding:11px}.pair .value{font-size:21px}.value{font-size:25px}.weekbar{gap:5px}}
+@media(max-width:760px){
+nav{flex-wrap:wrap;padding:14px 0;gap:12px}.links{order:3;width:100%;justify-content:space-between}.links a{font-size:13px}
+main,nav{width:92%}.grid:not(.tiles){grid-template-columns:1fr}.grid{gap:10px}.meta{font-size:11px;margin:16px 0 12px;gap:6px}
+.card{padding:16px}.tiles .card{padding:13px}.tiles .small{font-size:12px;min-height:0}.tiles .kicker{font-size:11px}
+#filings{grid-template-columns:1fr 1fr}.chips button{padding:7px 10px}.heading{align-items:flex-start}h2{font-size:20px}
+.value{font-size:24px}.row,body{font-size:14px}.hero{padding:20px}#copy{padding:9px}.brand{font-size:17px}.brand svg{width:28px;height:28px}
+section{margin-top:25px}.weekbar b{font-size:14px}.weekbar small{font-size:12px}
+table,tbody,tr,td{display:block;white-space:normal}thead{display:none}tbody{display:grid;gap:14px}tr{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:14px 0;border-bottom:1px solid var(--line)}tr:last-child{border:0}
+td{border:0;padding:0;text-align:left}td:first-child{grid-column:1/-1}td:nth-child(2){grid-column:1/3}td:last-child{grid-column:3;grid-row:2;text-align:right}
+td:nth-child(n+3):before{display:block;content:attr(data-label);font-size:12px;color:var(--muted)}td details{max-width:100%}.readout{font-size:12px}
+}
+@media(max-width:390px){.brand{gap:6px;font-size:16px}#copy{font-size:12px}.links{gap:9px}.tiles .value{font-size:21px}.links a{font-size:12px}.hero{padding:15px}.pair .value{font-size:19px}.card{padding:13px}}
+</style>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="#overview"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="#ffbe69" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"><path d="m18 2 14 8v16l-14 8-14-8V10zM4 10l14 8 14-8M18 18v16M11 6l14 8v8M11 14v8"/></svg>BTC Miner Context</a>
+<div class="links"><a href="#overview">Overview</a><a href="#timing">Timing</a><a href="#sales">Sales</a><a href="#sources">Sources</a></div>
+<button id="copy"><svg width="15" height="16" viewBox="0 0 16 17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="11" rx="2"/><path d="M3 12H2V2h9v1"/></svg><span>Copy summary</span></button>
+</nav></header>
+<main id="overview">
+<noscript>Enable JavaScript to view this report. All figures are embedded in this page.</noscript>
+<div class="line meta"><span id="status" class="tag"></span><span id="stamp"></span></div>
+<div role="status" id="alerts"></div>
+<textarea id="manual" hidden readonly aria-label="Summary to copy"></textarea>
+<div class="grid top">
+<article class="card hero"><div class="kicker gold" id="overline">Mining conditions</div><h1 id="title"></h1><p id="detail"></p>
+<div class="caution"><b>ⓘ</b> Current miner spot sales are unknown. Transfers alone cannot confirm a sale.</div></article>
+<article class="card" id="spot"></article>
+</div>
+<section>
+<div class="line heading"><h2>Mining economics</h2><small id="day"></small></div>
+<div class="grid tiles" id="tiles"></div>
+<div class="grid trend">
+<article class="card"><div class="line wrap"><h3>90-day history</h3><div class="chips" id="tabs"><button data-series="puell" aria-pressed="true">Puell</button><button data-series="hashprice" aria-pressed="false">Hashprice</button><button data-series="btc_usd" aria-pressed="false">BTC/USD</button></div></div>
+<div id="trendValue" class="readout"></div><div class="plot" id="plot"></div><small id="trendNote"></small></article>
+<article class="card" id="wallets"></article>
+</div>
+<details><summary>How to read the indicators</summary>
+<p>Puell divides the USD value of newly issued BTC by its trailing 365-day average, including that day. Fees are excluded. A reading of 0.50 means issuance value is half its average. The threshold cannot identify an exact market bottom.</p>
+<p>Estimated hashprice is daily issuance plus fees in dollars per PH/s of network hashrate. It measures revenue before power and other costs. The overview flags pressure when the seven-day average Puell is below 1 and seven-day hashprice is below its 30-day average. A lower 30-day than 60-day hashrate adds evidence of network contraction. These measures share inputs.</p>
+<p>Spot delta is buyer-initiated volume minus seller-initiated volume on Binance BTC/USDT. The price reference is the lowest trade in the seven days preceding the latest 24 hours. These figures cover all participants on one venue. They do not identify a seller.</p>
+</details>
+</section>
+<section id="timing">
+<div class="line heading"><h2>When do wallets move BTC?</h2><small id="range"></small></div>
+<div class="grid">
+<article class="card"><div class="line wrap"><h3>Median hourly outflow</h3><div class="chips" id="z"><button aria-pressed="true">MYT</button><button aria-pressed="false">UTC</button></div></div><div id="clockBody"></div></article>
+<article class="card" id="study"></article>
+</div>
+<details><summary>How the 28-day comparison works</summary>
+<p>Each clock hour has 28 observations. Twelve five-minute buckets form an hour. The chart appears only when every interval is present and the daily totals reconcile. Each weekly peak is the hour with the highest median over a consecutive seven-day block. MYT is UTC+8.</p>
+<p>A large transfer hour must meet both conditions. It reaches at least twice the median for the same hour over the previous seven days, and it reaches the 90th percentile of the preceding 168 hourly values. Hours with a zero baseline are skipped. The first seven days establish the baseline.</p>
+<p>Each return runs from the next hour’s open to the fourth hour’s close on Binance. The first qualifying event starts a four-hour window. We skip later events with overlapping returns. The comparison is the median of the ordinary-hour medians matched to those event hours. Comparison windows can overlap and be reused. Small samples, changing prices and wallet labels limit interpretation. This is a description of past activity.</p>
+</details>
+</section>
+<section id="sales">
+<div class="line heading"><h2>Reported miner sales</h2><small>Selected historical reports · BTC</small></div>
+<div class="card">
+<p class="small">Read each period separately. A dash means the company gave no separate figure. Open a ticker for the source.</p>
+<table><thead><tr><th>Company</th><th>Period</th><th>Mined</th><th>Sold</th><th>Spot</th><th>Calls</th><th>Basis</th><th>Unsplit</th><th>Published</th></tr></thead><tbody id="reports"></tbody></table>
+<div class="note">Calls are deliveries on exercised options. Basis trades can include offsetting exposure. Unsplit sales lack a complete breakdown. The sold column includes all methods reported by each company.</div>
+</div>
+<article class="card tight"><div class="line wrap"><h3>SEC filing watch</h3><small>Latest eligible filing per issuer</small></div>
+<div id="filings"></div><div class="note">The filing links refresh automatically. Sales figures above are added only after review. A filing may be unrelated to mining.</div></article>
+</section>
+<footer class="foot" id="sources">
+<h3>Sources and refresh</h3><div id="credits"></div>
+<div>Scheduled every four hours at 08:37, 12:37, 16:37, 20:37, 00:37 and 04:37 MYT. Delivery can be delayed. Reload for the latest published page.</div>
+<div>For personal research. No exchange account access or order execution. <a href="https://github.com/aikeluargalee-tech/btc-miner-context">Source code ↗</a> <a href="https://github.com/aikeluargalee-tech/btc-miner-context/actions">Run history ↗</a></div>
+</footer>
+</main>
+<script type="application/json" id="snapshot">__SNAPSHOT_JSON__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), d=JSON.parse($('snapshot').textContent);
+const {network:n,wallets:w,spot:p,difficulty:f,clock:c,study:s}=d;
+const escapeText=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const put=(id,text)=>$(id).textContent=text, html=(id,markup)=>$(id).innerHTML=markup;
+const fmt=(v,digits=2)=>v==null?'—':v.toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+const signed=(v,k=2)=>v==null?'—':(v>0?'+':'')+fmt(v,k);
+const tone=v=>v>0?'gain':v<0?'loss':'muted';
+const pct=(v,k=2)=>v==null?'—':signed(v,k)+'%';
+const local=(stamp,showTime=false)=>new Date(stamp).toLocaleString('en-GB',{timeZone:showTime?'Asia/Kuala_Lumpur':'UTC',day:'numeric',month:'short',year:'numeric',...(showTime?{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}:{})})+(showTime?' MYT':'');
+const short=stamp=>new Date(stamp).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+const external=(url,label)=>`<a href="${escapeText(url)}" target="_blank" rel="noreferrer">${escapeText(label)} ↗</a>`;
+const row=(key,value,t='')=>`<div class="row"><span>${key}</span><b class="${t}">${value}</b></div>`;
+const tile=(label,v,info,col='')=>`<article class="card"><div class="kicker">${label}</div><div class="value ${col}">${v}</div><div class="small">${info}</div></article>`;
+const missing='<p class="note">Data unavailable for this snapshot.</p>';
+const stale=()=>Date.now()>=Date.parse(d.expires_at)||Date.now()<Date.parse(d.generated_at)-300000;
+function freshness(){
+ const old=stale(), errors=Object.entries(d.errors), ok=d.assessment.status==='AVAILABLE'&&!old;
+ const status=old?'Expired snapshot':!ok?'Incomplete snapshot':errors.length?'Partial coverage':'Data checked';
+ put('status',status); $('status').className='tag '+(old||!ok?'loss':errors.length?'gold':'');
+ put('title',old?'Assessment expired':d.assessment.title);
+ put('overline',old?'Historical snapshot':'Mining conditions');
+ put('detail',old?'This report is past its refresh window. The figures below are historical.':d.assessment.detail);
+ const msg=errors.map(([key,err])=>key+' · '+err);
+ if(old)msg.unshift('Check for a newer build. Valid until '+local(d.expires_at,true)+'.');
+ put('alerts',msg.join('  /  '));
+ if(old)$('manual').hidden=true;
+}
+freshness();setInterval(freshness,30000);document.addEventListener('visibilitychange',freshness);
+put('stamp','Built '+local(d.generated_at,true));put('day','Daily data through '+local(d.as_of)+' UTC');
+html('spot',`<div class="line wrap"><h3>BTC/USDT</h3><small>Binance spot · 4h close</small></div>`+(p?`
+<div class="value">${fmt(p.close_usdt)} <em>USDT</em></div><small>${local(p.end,true)}</small>
+<div class="tight">${row('4h / 24h return',pct(p.h4.return_pct)+' / '+pct(p.h24.return_pct))}
+${row('24h taker delta',signed(p.h24.taker_delta_btc,0)+' BTC',tone(p.h24.taker_delta_btc))}
+${row('Prior week low',fmt(p.prior_week_low,0)+' USDT')}</div>`:missing));
+html('tiles',
+ tile('Puell multiple',n?fmt(n.puell,3)+'×':'—',n?`${fmt(100*n.puell,1)}% of annual average<br>7d mean · ${fmt(n.puell_7d,3)}×`:'Issuance unavailable','gold')+
+ tile('Hashprice',n?'$'+fmt(n.hashprice):'—',n?`Per PH/s per day<br>7d vs 30d · ${pct(n.hashprice_gap_pct,1)}`:'Revenue unavailable')+
+ tile('Hashrate',n?fmt(n.hash_ehs_30d,1)+' <em>EH/s</em>':'—',n?`30d mean · ${n.ribbon} 60d<br>Gap · ${pct(n.ribbon_gap_pct)}`:'Hashrate unavailable')+
+ tile('Difficulty',f?pct(f.pct):'—',f?`${fmt(f.difficulty_t,2)} T · ${short(f.time)} UTC<br>Block ${fmt(f.height,0)}`:'Adjustment unavailable'));
+html('wallets','<h3>Miner wallet movements</h3>'+(w?`<div class="value blue">${fmt(w.outflow_btc,1)} <em>BTC out</em></div>
+<small>${w.outflow_ratio===null?'Baseline unavailable':fmt(w.outflow_ratio)+'× prior 30-day median'}</small>
+<div class="tight">${row('Inflow',fmt(w.inflow_btc,1)+' BTC')+row('Net change',signed(w.net_btc,1)+' BTC')+row('7d reserve change',signed(w.reserve_7d_change,1)+' BTC')+row('30d reserve change',signed(w.reserve_30d_change,1)+' BTC')}</div>
+<div class="note">Estimates include mining pools. Wallet labels can change. Exchange destinations are unknown.</div>`:missing));
+function draw(series){
+ if(!n){html('plot',missing);$('tabs').hidden=true;return}
+ const meta={puell:['Puell','Issuance value relative to its 365-day mean. The dotted line marks 0.50×.','#ffbe69'],hashprice:['Hashprice','Estimated daily revenue per PH/s, including fees.','#5adebf'],btc_usd:['BTC/USD','Coin Metrics daily USD reference price.','#83bdff']}[series];
+ const values=n.trend[series],ref=series==='puell'?.5:null;
+ const low=Math.min(...values,ref??Infinity),high=Math.max(...values,ref??-Infinity),gap=high-low||1;
+ const X=i=>9+552*i/89, Y=v=>14+142*(high-v)/gap;
+ const amount=v=>series==='puell'?fmt(v,3)+'×':'$'+fmt(v,series==='hashprice'?2:0);
+ const label=v=>series==='puell'?fmt(v,2):fmt(v,series==='hashprice'?1:0);
+ const path=values.map((v,i)=>(i?'L':'M')+X(i).toFixed(2)+' '+Y(v).toFixed(2)).join(' ');
+ const grids=[low,(low+high)/2,high].map(v=>`<line x1="9" x2="562" y1="${Y(v)}" y2="${Y(v)}" stroke="#304050"/><text x="629" y="${Y(v)+4}" text-anchor="end">${label(v)}</text>`).join('');
+ html('plot',`<svg viewBox="0 0 632 192" role="img" aria-label="${meta[0]} over 90 days, from ${amount(values[0])} to ${amount(values[89])}" fill="#aab9cc" font-size="13" font-family="system-ui">
+ <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${meta[2]}" stop-opacity=".21"/><stop offset="100%" stop-color="${meta[2]}" stop-opacity="0"/></linearGradient></defs>
+ ${grids}<path d="${path} L561 162 L9 162 Z" fill="url(#area)"/>
+ ${ref?`<line x1="9" x2="562" y1="${Y(ref)}" y2="${Y(ref)}" stroke="#ff9499" stroke-dasharray="4 5"/>`:''}
+ <path d="${path}" fill="none" stroke="${meta[2]}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="9" y="185">${short(n.trend.start)}</text><text x="562" y="185" text-anchor="end">${short(d.as_of)}</text>
+ <line id="vline" y1="8" y2="162" stroke="#8598ac" stroke-dasharray="3 3"/><circle id="dot" stroke="#0b1017" stroke-width="2" r="5" fill="${meta[2]}"/></svg>`);
+ const mark=i=>{
+  const dt=new Date(Date.parse(n.trend.start)+86400000*i);
+  put('trendValue',local(dt)+' · '+meta[0]+'  '+amount(values[i]));
+  $('trendValue').style.color=meta[2];
+  for(const att of ['x1','x2'])$('vline').setAttribute(att,X(i));
+  $('dot').setAttribute('cx',X(i));$('dot').setAttribute('cy',Y(values[i]));
+ };
+ const svg=$('plot').firstChild;
+ const move=e=>{const bounds=svg.getBoundingClientRect();mark(Math.min(89,Math.max(0,Math.round(((e.clientX-bounds.left)*632/bounds.width-9)*89/552))))};
+ svg.onpointerdown=move;svg.onpointermove=move;svg.onpointerleave=e=>{if(e.pointerType==='mouse')mark(89)};
+ mark(89);put('trendNote',meta[1]);
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.series===series);
+}
+for(const b of $('tabs').children)b.onclick=()=>draw(b.dataset.series);
+draw('puell');
+const hh=h=>String(h).padStart(2,'0');
+function clock(zone){
+ if(!c){html('clockBody',missing);$('z').hidden=true;return}
+ const shift=zone==='MYT'?0:8, vals=Array.from({length:24},(_,i)=>c.median_btc[(i+shift)%24]),peak=Math.max(...vals);
+ const leaders=group=>group.length?group.map(h=>hh((h+24-shift)%24)+':00').join(' / '):'—';
+ put('range',short(c.start)+' – '+local(c.end)+' UTC · '+fmt(c.bucket_count,0)+' intervals');
+ for(const b of $('z').children)b.setAttribute('aria-pressed',b.textContent===zone);
+ html('clockBody',`<div class="readout" id="hourReadout"></div><div id="clockChart"></div>
+ <div class="weekbar">${c.weekly_leaders.map((arr,j)=>`<div><small>Week ${j+1}</small><b>${leaders(arr)}</b></div>`).join('')}</div>
+ <small>Weekly peaks, oldest first. The full-period peak is ${leaders(c.lead_hours)} ${zone}. Pool payouts and internal transfers can cluster by hour.</small>`);
+ const choose=i=>{
+   put('hourReadout',hh(i)+':00–'+hh(i)+':59 '+zone+' · '+fmt(vals[i])+' BTC');
+   Array.from($('clockChart').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ };
+ vals.forEach((v,i)=>{
+   const b=document.createElement('button');
+   b.setAttribute('aria-label',hh(i)+':00 '+zone+', median '+fmt(v)+' BTC');
+   b.innerHTML=`<i style="height:${100*v/(peak||1)}%"></i><span>${hh(i)}</span>`;
+   if(v===peak)b.className='best';
+   b.onclick=b.onfocus=b.onpointerenter=()=>choose(i);$('clockChart').appendChild(b);
+ });
+ choose(vals.indexOf(peak));
+}
+for(const b of $('z').children)b.onclick=()=>clock(b.textContent);
+clock('MYT');
+html('study','<h3>What happened over the next four hours?</h3>'+(s&&s.events?`
+<p class="note">Median BTC/USDT return after an unusually large transfer hour, compared with ordinary activity at the same time of day.</p>
+<div class="pair"><div><small>Large transfers</small><div class="value ${tone(s.median_4h_pct)}">${pct(s.median_4h_pct,3)}</div></div>
+<div><small>Usual activity</small><div class="value ${tone(s.comparison_median_pct)}">${pct(s.comparison_median_pct,3)}</div></div></div>
+<div class="line"><p>BTC fell in <b>${s.negative} of ${s.events}</b> windows</p><b>${fmt(100*s.negative/s.events,1)}%</b></div>
+<div class="meter"><i style="width:${100*s.negative/s.events}%"></i></div>
+<small>${s.matched} of ${s.events} events had a same-hour comparison. ${s.events<10?'Very small sample. ':''}Other market forces can explain these returns. This comparison cannot establish that miners sold or moved the price.</small>`:s?'<p class="note">No qualifying events in the window.</p>':missing));
+const period=r=>short(r.start)+' – '+local(r.end);
+html('reports',d.sales.map(r=>`<tr><td><b>${external(r.source,r.ticker)}</b><details><summary>Details</summary>${escapeText(r.note)}</details></td><td>${period(r)}</td>${['produced','sold','spot','calls','basis','unsplit'].map((k,i)=>`<td data-label="${['Mined','Sold','Spot','Calls','Basis','Unsplit'][i]}" class="${k==='spot'?'gold':''}">${fmt(r[k],Number.isInteger(r[k])?0:2)}</td>`).join('')}<td data-label="Published">${local(r.published)}</td></tr>`).join(''));
+html('filings',d.filings.length?d.filings.map(r=>`<a href="${escapeText(r.source)}" target="_blank" rel="noreferrer">${escapeText(r.ticker)} · ${escapeText(r.form)} ↗<small>${local(r.published)}</small></a>`).join(''):missing);
+html('credits',[['network','Coin Metrics Community'],['difficulty','mempool.space'],['wallets','Data: Kote Charts — kotecharts.com'],['spot','Binance spot'],['sec','SEC EDGAR']].map(([key,name])=>external(d.sources[key],name)).join(' '));
+function summary(){
+ const header=['BTC Miner Context · '+local(d.generated_at,true),'Valid until '+local(d.expires_at,true)];
+ if(stale()||d.assessment.status!=='AVAILABLE')return header.concat('Assessment unavailable. Check freshness and missing sources.').join('\n');
+ return header.concat([
+  d.assessment.title+'. '+d.assessment.detail,
+  'UTC day '+d.as_of+' · Puell '+fmt(n.puell,3)+'×, 7d mean '+fmt(n.puell_7d,3)+'×. Hashprice $'+fmt(n.hashprice)+'/PH/s/day. 7d vs 30d '+pct(n.hashprice_gap_pct)+'.',
+  'Hashrate 30d vs 60d '+pct(n.ribbon_gap_pct)+'. Latest difficulty change '+pct(f.pct)+' on '+local(f.time)+' UTC.',
+  'Miner wallets · net '+signed(w.net_btc,1)+' BTC. 7d reserve change '+signed(w.reserve_7d_change,1)+' BTC.',
+  'Binance spot · '+local(p.end,true)+' · BTC/USDT '+fmt(p.close_usdt)+' · 24h taker delta '+signed(p.h24.taker_delta_btc,1)+' BTC.',
+  s&&s.events?'28-day study · '+s.events+' large transfer hours. Median next 4h '+pct(s.median_4h_pct,3)+' vs '+pct(s.comparison_median_pct,3)+' at matched hours. Descriptive only.':'Transfer study unavailable or no qualifying events.',
+  d.sales_scope+' Wallet transfers cannot establish trade timing or causation.',
+  'Sources · Coin Metrics Community, mempool.space, Binance. Data: Kote Charts — '+d.sources.wallets
+ ]).join('\n');
+}
+$('copy').onclick=async()=>{
+ freshness();
+ const text=summary(), label=$('copy').querySelector('span');
+ try{await navigator.clipboard.writeText(text);label.textContent='Copied'}
+ catch{const t=$('manual');t.value=text;t.hidden=false;t.focus();t.select();label.textContent='Select and copy'}
+ setTimeout(()=>label.textContent='Copy summary',2200);
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+[
+  {
+    "ticker":"MARA", "start":"2026-07-01", "end":"2026-09-30", "published":"2026-11-09",
+    "produced":2247, "sold":3891, "spot":null, "calls":null, "basis":null,
+    "note":"The quarterly sales figure excludes the subsequent loan settlement. Execution split unknown.",
+    "source":"https://ir.mara.com/sec-filings/all-sec-filings/content/0001507605-26-000026/q326shareholderletter.htm"
+  },
+  {
+    "ticker":"IREN", "start":"2026-07-01", "end":"2026-09-30", "published":"2026-11-05",
+    "produced":402, "sold":402, "spot":null, "calls":null, "basis":null,
+    "note":"The company reports selling its mined BTC daily. Exact hours and execution split unknown.",
+    "source":"https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm"
+  },
+  {
+    "ticker":"RIOT", "start":"2026-01-01", "end":"2026-09-30", "published":"2026-11-04",
+    "produced":4697, "sold":20264, "spot":null, "calls":null, "basis":null,
+    "note":"Nine months. Open-market sales reported. Excludes 18 BTC of employee compensation. No separate spot breakdown.",
+    "source":"https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm"
+  },
+  {
+    "ticker":"CLSK", "start":"2026-09-01", "end":"2026-09-30", "published":"2026-10-09",
+    "produced":529, "sold":702, "spot":2, "calls":700, "basis":null,
+    "note":"The spot and call exercise lines account for all reported sales.",
+    "source":"https://investors.cleanspark.com/news/news-details/2026/CleanSpark-Releases-September-2026-Operational-Update/"
+  },
+  {
+    "ticker":"CLSK", "start":"2026-08-01", "end":"2026-08-31", "published":"2026-09-08",
+    "produced":593, "sold":821, "spot":77, "calls":500, "basis":244,
+    "note":"The basis trade was delta-neutral. A hedge can change the timing of price impact.",
+    "source":"https://investors.cleanspark.com/news/news-details/2026/CleanSpark-Releases-August-2026-Operational-Update/default.aspx"
+  }
+]
